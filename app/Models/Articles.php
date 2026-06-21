@@ -9,14 +9,20 @@ use App\Models\Categories;
 
 class Articles extends Model
 {
-    protected $fillable = ['user_id', 'categories_id', 'title', 'content', 'image', 'status', 'is_active'];
+    protected $fillable = ['user_id', 'categories_id', 'code', 'title', 'content', 'image', 'status', 'is_active', 'approved_by'];
 
-    public function user(){
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
 
-    public function categories(){
+    public function categories()
+    {
         return $this->belongsTo(Categories::class);
     }
 
+    public function approver()
+    {
+        return $this->belongsTo(User::class, 'approved_by');
+    }
 }

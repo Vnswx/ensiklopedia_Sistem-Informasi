@@ -8,7 +8,7 @@ use App\Models\Pages;
 
 class Categories extends Model
 {
-    protected $fillable = ['title', 'code'];
+    protected $fillable = ['id', 'title', 'code'];
 
     public function article(){
         return $this->hasMany(Articles::class);

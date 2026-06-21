@@ -53,9 +53,15 @@
                             </td> --}}
 
                             <td>
-                                <!-- Edit -->
-                                <a href="{{ route('admin.approve', $a->id) }}">Approve</a>
-                                <a href="{{ route('admin.reject', $a->id) }}">Reject</a>
+                                <form action="{{ route('admin.approve', $a->id) }}" method="POST" style="display:inline;">
+                                    @csrf
+                                    <button type="submit" class="btn btn-success">Approve</button>
+                                </form>
+                                
+                                <form action="{{ route('admin.reject', $a->id) }}" method="POST" style="display:inline;">
+                                    @csrf
+                                    <button type="submit" class="btn btn-danger">Reject</button>
+                                </form>
         
                                 <!-- Delete -->
                                 {{-- <form action="{{ route('pages.delete', $page->id) }}" method="POST" style="display:inline">

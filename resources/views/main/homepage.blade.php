@@ -10,26 +10,16 @@
 
 <body>
     @auth
-
         <h1>Selamat Datang, {{ Auth::user()->name }}!</h1>
         @if (Auth::user()->hasRole('admin'))
             <a href="{{ route('admin.panel') }}" style="color: red;">Masuk ke Panel Admin</a>
         @endif
 
         <div style="margin-top: 20px;">
-            <h3>Foto Profil:</h3>
-            <img src="{{ asset('storage/' . Auth::user()->image) }}" alt="Foto {{ Auth::user()->name }}"
-                style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover;">
+                <a href="{{ route('profile.index') }}">Ke halaman profil</a>
+                <a href="{{ route('article.index') }}">Buat Artikel</a> <br>
+                <a href="{{ route('article.catalog') }}">Katalog article</a>
 
-            <p><strong>Email:</strong> {{ Auth::user()->email }}</p>
-
-            <p><strong>Role km:</strong>
-                @foreach (Auth::user()->roles as $role)
-                    <span>{{ $role->name }}{{ !$loop->last ? ',' : '' }}</span>
-                @endforeach
-                <br>
-                <a href="{{ route('profile.edit') }}">Edit Profil</a>
-                <a href="{{ route('article.index') }}">Buat Artikel</a>
             <div style="padding: 15">
                 <h1>Judul: {{ $profil->title ?? 'Belum ada data' }}</h1>
                 <p>isi: {{ $profil->content ?? 'Belum ada data' }}</p> <br>

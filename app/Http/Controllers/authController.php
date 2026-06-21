@@ -69,6 +69,8 @@ class authController extends Controller
         return redirect('/login');
     }
 
+
+
     public function editProfile(){
         $user = Auth::user();
         return view('main.profile.edit-profile', compact('user'));
@@ -105,7 +107,7 @@ class authController extends Controller
 
         $user->update($data);
         // dd($user);
-        return redirect()->route('homepage')->with('success', 'udah diubah');
+        return redirect()->route('profile.index')->with('success', 'udah diubah');
 
     }
 }

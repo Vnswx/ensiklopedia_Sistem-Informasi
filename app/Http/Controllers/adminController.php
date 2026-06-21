@@ -33,7 +33,8 @@ class adminController extends Controller
 
         $article->update([
             'status' => 'approved',
-            'is_active' => true
+            'is_active' => true,
+            'approved_by' => auth()->id()
         ]);
 
         return redirect()->route('admin.panel')->with('success', 'Artikel disetujui');

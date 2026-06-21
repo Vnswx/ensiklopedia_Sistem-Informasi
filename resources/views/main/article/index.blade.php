@@ -11,16 +11,9 @@
 <body>
     @auth
 
-        <h1>Selamat Datang, {{ Auth::user()->name }}!</h1>
-        @if (Auth::user()->hasRole('admin'))
-            <a href="{{ route('admin.panel') }}" style="color: red;">Masuk ke Panel Admin</a>
-        @endif
 
+    <a href="{{ route('homepage') }}">Kembali ke homepage</a>
         <div style="margin-top: 20px;">
-            <h3>Foto Profil:</h3>
-            <img src="{{ asset('storage/' . Auth::user()->image) }}" alt="Foto {{ Auth::user()->name }}"
-                style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover;">
-
             <a href="{{ route('article.create') }}">+ Tambah Page</a>
             <table>
                 <thead>

@@ -11,12 +11,28 @@ class articleController extends Controller
 {
     public function index()
     {
-        $article = Articles::all();
+        $article = Articles::where('user_id', Auth::id())->get();
         // dd($article);
         return view('main.article.index', compact('article'));
     }
 
-    public function create(){
+    public function catalog(Request $request)
+    {
+        $query = Articles::with(['user', 'categories'])
+            ->where('status', 'approved')
+            ->where('is_active', true);
+
+        if ($request->search) {
+            $query->where('code', 'like', '%' . $request->search . '%');
+        }
+
+        $article = $query->latest()->paginate(8);
+
+        return view('main.article.main', compact('article'));
+    }
+
+    public function create()
+    {
         $categories = Categories::all();
         return view('main.article.articleCreate', compact('categories'));
     }
@@ -30,7 +46,18 @@ class articleController extends Controller
             'image' => 'nullable|image|mimes:jpg,png,jpeg|max:2048'
         ]);
 
-       if ($request->hasFile('image')) {
+        $categories = Categories::find($request->categories_id);
+
+        // dd($prefix = Categories::find($request->categories_id));
+        $prefix = $categories->code;
+
+        $count = Articles::where('categories_id', $categories->id)->count() + 1;
+
+        $number = str_pad($count, 3, '0', STR_PAD_LEFT);
+
+        $code = $prefix . $number;
+
+        if ($request->hasFile('image')) {
             $imagePath = $request->file('image')->store('article', 'public');
         } else {
             $imagePath = 'users/default.jpg';
@@ -49,11 +76,12 @@ class articleController extends Controller
         Articles::create([
             'user_id' => Auth::id(),
             'categories_id' => $request->categories_id,
+            'code' => $code,
             'title' => $request->title,
             'content' => $request->content,
             'image' => $imagePath,
-            'status' => $status, 
-            'is_active' => $is_active 
+            'status' => $status,
+            'is_active' => $is_active
         ]);
 
         // dd($a);
@@ -61,7 +89,8 @@ class articleController extends Controller
         return redirect()->route('article.index')->with('success', 'Artikel berhasil dikirim, menunggu review');
     }
 
-    public function edit($id){
+    public function edit($id)
+    {
         $article = Articles::findOrFail($id);
         $categories = Categories::all();
 
@@ -79,7 +108,7 @@ class articleController extends Controller
             'image' => 'nullable|image|mimes:jpg,png,jpeg|max:2048'
         ]);
 
-       if ($request->hasFile('image')) {
+        if ($request->hasFile('image')) {
             $imagePath = $request->file('image')->store('article', 'public');
         } else {
             $imagePath = 'users/default.jpg';
@@ -101,8 +130,8 @@ class articleController extends Controller
             'title' => $request->title,
             'content' => $request->content,
             'image' => $imagePath,
-            'status' => $status, 
-            'is_active' => $is_active 
+            'status' => $status,
+            'is_active' => $is_active
         ]);
 
         // dd($a);
